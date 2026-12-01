@@ -32,6 +32,7 @@ const dbProvider = {
         NODE_ENV: Joi.string()
           .valid('development', 'production', 'test')
           .default('development'),
+        COOKIE_SECURE: Joi.boolean().default(false),
         POSTGRES_HOST: Joi.string().required(),
         POSTGRES_PORT: Joi.number().default(5432),
         POSTGRES_USER: Joi.string().required(),

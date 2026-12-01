@@ -7,6 +7,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-areal_hr_db}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_password}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:

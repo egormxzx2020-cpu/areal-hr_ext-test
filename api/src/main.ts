@@ -18,6 +18,7 @@ async function bootstrap() {
   const PgSessionStore = connectPgSimple(session);
 
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
+  const isCookieSecure = configService.get<string>('COOKIE_SECURE') === 'true';
 
   if (isProduction) {
     app.getHttpAdapter().getInstance().set('trust proxy', 1);
@@ -55,7 +56,7 @@ async function bootstrap() {
       cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        secure: isProduction,
+        secure: isCookieSecure,
         maxAge: 1000 * 60 * 60 * 12,
       },
     }),
