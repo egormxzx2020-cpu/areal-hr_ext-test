@@ -3,10 +3,8 @@ FROM node:22-slim AS builder
 
 WORKDIR /app
 
-COPY app/package*.json ./
-RUN npm ci
-
 COPY app/ ./
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
