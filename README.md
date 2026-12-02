@@ -95,7 +95,12 @@ areal-hr_ext-test/
 │   ├── .env
 │   ├── package.json
 │   └── quasar.config.js
-├── /containers/                             # Конфигурации контейнеризации (Недели 7–8)
+├── /containers/              # Конфигурации контейнеризации
+│   ├── /api/
+│   │   └── Dockerfile        # Многоэтапная сборка NestJS + автонакат миграций
+│   └── /app/
+│       ├── Dockerfile        # Многоэтапная сборка Quasar SPA + Nginx
+│       └── nginx.conf        # Раздача статики и обратный прокси /api/ -> api:3000
 ├── /docs/                                   # ER-диаграмма и скриншоты интерфейса
 │   ├── schema.drawio
 │   ├── schema.png
@@ -163,8 +168,18 @@ npm run dev
 cd api
 npm run test
 ```
+### Запуск в Docker Compose:
 
----
+ Клонируйте репозиторий и создайте файл переменных окружения:
+   ```bash
+   git clone [https://github.com/egormxzx2020-cpu/areal-hr_ext-test.git](https://github.com/egormxzx2020-cpu/areal-hr_ext-test.git)
+   cd areal-hr_ext-test
+   cp .env.example .env
+
+#Запустите все сервисы (postgres, api, app) одной командой:
+docker compose up -d --build
+
+При старте контейнера api автоматически применяются миграции базы данных и создаётся учётная запись первичного администратора (admin / пароль из INITIAL_ADMIN_PASSWORD, по умолчанию Admin123!).
 
 ## 5. Проектирование схемы базы данных
 
